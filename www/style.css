@@ -1,0 +1,28 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: #f0f5f7; color: #122630; direction: rtl; padding-bottom: 80px; }
+header { background: linear-gradient(135deg, #093d4b, #0e5a6d); color: #fff; padding: 18px 16px; text-align: center; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+header h1 { font-size: 20px; margin-bottom: 4px; }
+header p { font-size: 12px; opacity: .85; }
+.container { max-width: 480px; margin: 14px auto; padding: 0 12px; }
+.card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(9,61,75,.08); }
+.card h2 { font-size: 15px; color: #0e5a6d; margin-bottom: 10px; }
+.balances { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; text-align: center; }
+.bal-box { background: #eef5f8; padding: 10px 6px; border-radius: 10px; border: 1px solid #d5e4ea; }
+.bal-box span { display: block; font-size: 11px; color: #46616c; margin-bottom: 4px; }
+.bal-box strong { font-size: 14px; color: #093d4b; }
+input, select, button { width: 100%; padding: 11px 12px; margin: 6px 0; border-radius: 10px; border: 1px solid #c6d7de; font-size: 14px; outline: none; }
+input:focus, select:focus { border-color: #0e5a6d; }
+button { background: #0e5a6d; color: #fff; border: none; font-weight: 700; cursor: pointer; margin-top: 8px; }
+button.secondary { background: #e2eef2; color: #093d4b; }
+.msg { padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 600; display: none; }
+.msg.ok { background: #d8f3dc; color: #1b4332; display: block; }
+.msg.err { background: #ffe3e3; color: #7d1919; display: block; }
+.tx-list { list-style: none; }
+.tx-list li { padding: 8px 0; border-bottom: 1px solid #edf2f4; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+.tx-list li:last-child { border-bottom: none; }
+.tx-note { color: #4a626d; font-size: 12px; }
+.tabs { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #d5e4ea; display: grid; grid-template-columns: repeat(4,1fr); padding: 6px 4px; z-index: 10; }
+.tab-btn { background: transparent; color: #56707a; font-size: 11px; font-weight: 600; padding: 8px 4px; margin: 0; border-radius: 8px; }
+.tab-btn.active { background: #eef5f8; color: #0e5a6d; }
+.screen { display: none; }
+.screen.active { display: block; }
