@@ -2,38 +2,122 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>الشرق موبايلي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الشرق موبايلي - تجريبي</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>الشرق موبايلي</h1>
-    <p id="header-user">تطبيق مالي تجريبي مستقل</p>
-  </header>
-  <div class="container">
-    <div id="msg" class="msg"></div>
-    <div id="screen-home" class="screen active">
-      <div class="card">
-        <h2>إنشاء حساب جديد أو الدخول</h2>
-        <input id="acc-phone" type="tel" placeholder="رقم الهاتف">
-        <input id="acc-name" type="text" placeholder="اسم العميل (للحساب الجديد)">
-        <input id="acc-pin" type="password" inputmode="numeric" placeholder="رمز PIN (4 أرقام فأكثر)">
-        <button onclick="createAccount()">إنشاء حساب</button>
-        <button class="secondary" onclick="loginAccount()">دخول لحساب موجود</button>
-      </div>
-      <div id="balance-card" class="card" style="display:none;">
-        <h2>أرصدتك الحالية</h2>
-        <div class="balances">
-          <div class="bal-box"><span>YER</span><strong id="bal-yer">0.00</strong></div>
-          <div class="bal-box"><span>SAR</span><strong id="bal-sar">0.00</strong></div>
-          <div class="bal-box"><span>USD</span><strong id="bal-usd">0.00</strong></div>
+  <div id="screen-auth" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-brand">SYB</div>
+      <div class="hero-sub">أموالك في متناولك 24/7 (واجهة تجريبية مستقلة)</div>
+      <div class="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="wrap">
+      <div class="auth-card">
+        <div id="msg-auth" class="msg"></div>
+        <div class="field-line">
+          <input id="login-phone" type="tel" placeholder="رقم الموبايل">
+        </div>
+        <div class="field-line">
+          <button type="button" class="eye-btn" onclick="togglePass()">👁</button>
+          <input id="login-pass" type="password" placeholder="كلمة المرور">
+        </div>
+        <div class="login-row">
+          <button type="button" class="bio-btn" onclick="demoBio()">👆</button>
+          <button type="button" class="btn-main" onclick="loginAccount()">تسجيل الدخول</button>
+        </div>
+        <div class="two-btns">
+          <button type="button" class="btn-main" onclick="forgotPass()">نسيت كلمة المرور</button>
+          <button type="button" class="btn-main" onclick="openRegister()">اشتراك بالخدمة</button>
         </div>
       </div>
+
+      <div id="reg-card" class="card" style="display:none;margin-top:12px;">
+        <h3>اشتراك تجريبي جديد</h3>
+        <input id="reg-name" type="text" placeholder="الاسم الكامل">
+        <input id="reg-phone" type="tel" placeholder="رقم الموبايل">
+        <input id="reg-pass" type="password" placeholder="كلمة المرور (4 أرقام أو أكثر)">
+        <button type="button" class="btn-main" onclick="createAccount()">إنشاء حساب تجريبي</button>
+      </div>
+
+      <div class="footer-social">
+        <div class="social-row">
+          <a class="s-ico" style="background:#1e88e5" href="#lang" onclick="toast('العربية مفعّلة');return false;">ع</a>
+          <a class="s-ico" style="background:#1877f2" href="#fb" onclick="toast('صفحة تجريبية');return false;">f</a>
+          <a class="s-ico" style="background:#25d366" href="#wa" onclick="toast('دعم تجريبي');return false;">W</a>
+          <a class="s-ico" style="background:#43a047" href="#map" onclick="toast('فروع تجريبية');return false;">📍</a>
+          <a class="s-ico" style="background:#1565c0" href="#sh" onclick="toast('مشاركة تجريبية');return false;">⤴</a>
+        </div>
+        <div class="ver-txt">تطبيق الشرق موبايلي نسخة رقم : 25</div>
+      </div>
     </div>
-    <div id="screen-deposit" class="screen">
-      <div class="card">
-        <h2>إيداع رصيد</h2>
+  </div>
+
+  <div id="screen-home" class="screen">
+    <div class="topbar">
+      <span>الشرق موبايلي</span>
+      <button type="button" class="menu-btn" onclick="logout()">☰</button>
+    </div>
+    <div class="wrap">
+      <div id="msg-app" class="msg"></div>
+
+      <div class="acc-card">
+        <div class="acc-top">
+          <div class="acc-logo">SYB</div>
+          <div>
+            <div id="acc-name" class="acc-name">عبدالرحمن الحسيني</div>
+            <div id="acc-num" class="acc-meta">S002-4-11747369</div>
+            <div id="acc-type" class="acc-meta">ريال يمني - حساب جاري</div>
+            <div id="acc-iban" class="acc-meta">YE61SYSM0002886010000411747369</div>
+          </div>
+        </div>
+        <div class="acc-bal">
+          <span id="acc-bal-txt">رصيدك : ##.###,#</span>
+          <button type="button" class="eye-btn" style="color:#fff" onclick="toggleBal()">👁</button>
+        </div>
+      </div>
+      <div class="mini-dots"><span class="on"></span><span></span><span></span></div>
+
+      <div class="srv-panel">
+        <div class="srv-grid">
+          <button type="button" class="srv-item" onclick="openTool('deposit')">
+            <div class="srv-box">💳</div><span>سداد</span>
+          </button>
+          <button type="button" class="srv-item" onclick="openTool('accounts')">
+            <div class="srv-box">👛</div><span>الحسابات</span>
+          </button>
+          <button type="button" class="srv-item" onclick="openTool('transfer')">
+            <div class="srv-box">$</div><span>الحوالات</span>
+          </button>
+          <button type="button" class="srv-item" onclick="openTool('fx')">
+            <div class="srv-box">⇄</div><span>مصارفة</span>
+          </button>
+          <button type="button" class="srv-item" onclick="toast('إيزي كاشير (تجريبي)')">
+            <div class="srv-box">🧾</div><span>ايزي كاشير</span>
+          </button>
+          <button type="button" class="srv-item" onclick="toast('إستبيان (تجريبي)')">
+            <div class="srv-box">📋</div><span>إستبيان</span>
+          </button>
+          <button type="button" class="srv-item" onclick="openTool('history')">
+            <div class="srv-box">📄</div><span>التقارير</span>
+          </button>
+          <button type="button" class="srv-item" onclick="toast('التمويل (تجريبي)')">
+            <div class="srv-box">🚗</div><span>التمويل</span>
+          </button>
+          <button type="button" class="srv-item" onclick="openTool('deposit')">
+            <div class="srv-box">ATM</div><span>سحب ATM</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="panel-accounts" class="card" style="display:none;">
+        <h3>أرصدة الحسابات التجريبية</h3>
+        <div id="all-balances" class="tx-desc"></div>
+      </div>
+
+      <div id="panel-deposit" class="card" style="display:none;">
+        <h3>إيداع / سداد تجريبي</h3>
         <select id="dep-cur">
           <option value="YER">ريال يمني (YER)</option>
           <option value="SAR">ريال سعودي (SAR)</option>
@@ -41,12 +125,23 @@
         </select>
         <input id="dep-amt" type="number" step="0.01" placeholder="المبلغ">
         <input id="dep-note" type="text" placeholder="ملاحظة (اختياري)">
-        <button onclick="doDeposit()">تنفيذ الإيداع</button>
+        <button type="button" class="btn-main" onclick="doDeposit()">تأكيد الإيداع</button>
       </div>
-    </div>
-    <div id="screen-transfer" class="screen">
-      <div class="card">
-        <h2>تحويل بين العملات (نفس الحساب)</h2>
+
+      <div id="panel-transfer" class="card" style="display:none;">
+        <h3>حوالة تجريبية</h3>
+        <input id="tr-receiver" type="tel" placeholder="رقم هاتف المستلم">
+        <select id="tr-cur">
+          <option value="YER">ريال يمني (YER)</option>
+          <option value="SAR">ريال سعودي (SAR)</option>
+          <option value="USD">دولار (USD)</option>
+        </select>
+        <input id="tr-amt" type="number" step="0.01" placeholder="المبلغ">
+        <button type="button" class="btn-main" onclick="doTransfer()">تنفيذ التحويل</button>
+      </div>
+
+      <div id="panel-fx" class="card" style="display:none;">
+        <h3>مصارفة وتحويل عملات</h3>
         <select id="fx-from" onchange="syncRate()">
           <option value="YER">من: YER</option>
           <option value="SAR">من: SAR</option>
@@ -59,33 +154,17 @@
         </select>
         <input id="fx-amt" type="number" step="0.01" placeholder="المبلغ">
         <input id="fx-rate" type="number" step="0.000001" value="0.002" placeholder="سعر الصرف">
-        <button onclick="doFx()">تحويل العملة</button>
+        <button type="button" class="btn-main" onclick="doFx()">تحويل العملة</button>
       </div>
-      <div class="card">
-        <h2>تحويل لحساب آخر</h2>
-        <input id="tr-receiver" type="tel" placeholder="رقم هاتف المستلم">
-        <select id="tr-cur">
-          <option value="YER">ريال يمني (YER)</option>
-          <option value="SAR">ريال سعودي (SAR)</option>
-          <option value="USD">دولار (USD)</option>
-        </select>
-        <input id="tr-amt" type="number" step="0.01" placeholder="المبلغ">
-        <button onclick="doTransfer()">تنفيذ التحويل</button>
+
+      <div class="tx-head">
+        <span>↻</span>
+        <span>آخر العمليات - حركة الحسابات</span>
       </div>
-    </div>
-    <div id="screen-history" class="screen">
-      <div class="card">
-        <h2>آخر العمليات</h2>
-        <ul id="tx-list" class="tx-list"><li><span class="tx-note">سجّل الدخول لعرض العمليات.</span></li></ul>
-      </div>
+      <ul id="tx-list" class="tx-list"></ul>
     </div>
   </div>
-  <nav class="tabs">
-    <button class="tab-btn active" onclick="showTab('home', this)">الرئيسية</button>
-    <button class="tab-btn" onclick="showTab('deposit', this)">إيداع</button>
-    <button class="tab-btn" onclick="showTab('transfer', this)">تحويل</button>
-    <button class="tab-btn" onclick="showTab('history', this)">السجل</button>
-  </nav>
+
   <script src="app.js"></script>
 </body>
 </html>

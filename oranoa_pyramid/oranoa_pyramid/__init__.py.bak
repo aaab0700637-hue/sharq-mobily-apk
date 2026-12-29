@@ -1,0 +1,82 @@
+from pathlib import Path
+import json
+from pyramid.config import Configurator
+from pyramid.response import FileResponse, Response
+
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+
+
+def index_view(request):
+    idx = STATIC_DIR / "index.html"
+    if idx.exists():
+        return FileResponse(str(idx), request=request, content_type="text/html")
+    return Response("ORANOA Pyramid server is running", content_type="text/plain")
+
+
+def manifest_view(request):
+    mf = STATIC_DIR / "manifest.json"
+    if mf.exists():
+        return FileResponse(str(mf), request=request, content_type="application/manifest+json")
+    data = {
+        "name": "ORANOA AI // CYBER COMPANION",
+        "short_name": "ORANOA",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "orientation": "portrait",
+        "background_color": "#090b0f",
+        "theme_color": "#5e1620",
+        "icons": [
+            {
+                "src": "/assets/logo.jpg",
+                "sizes": "512x512",
+                "type": "image/jpeg",
+                "purpose": "any",
+            }
+        ],
+    }
+    return Response(json.dumps(data, ensure_ascii=False), content_type="application/manifest+json", charset="utf-8")
+
+
+def status_view(request):
+    return {
+        "status": "OK",
+        "service": "ORANOA",
+        "framework": "pyramid",
+        "voice_default": "ar-SA-HamedNeural",
+    }
+
+
+
+
+def chat_view(request):
+    try:
+        payload = request.json_body if request.body else {}
+    except Exception:
+        payload = {}
+    message = str(payload.get("message", "")).strip()
+    return {
+        "status": "OK",
+        "engine": "pyramid",
+        "voice": "ar-SA-HamedNeural",
+        "reply": f"pyramid:{message}" if message else "oranoa:pyramid",
+    }
+
+def main(global_config, **settings):
+    config = Configurator(settings=settings)
+    config.add_route("index", "/")
+    config.add_view(index_view, route_name="index")
+
+    config.add_route("manifest", "/manifest.json")
+    config.add_view(manifest_view, route_name="manifest")
+
+    config.add_route("api_status", "/api/status")
+    config.add_view(status_view, route_name="api_status", renderer="json")
+
+    config.add_route("api_chat", "/api/chat")
+    config.add_view(chat_view, route_name="api_chat", renderer="json", request_method="POST")
+
+    config.add_static_view(name="assets", path=str(STATIC_DIR / "assets"))
+    config.add_static_view(name="static", path=str(STATIC_DIR))
+    return config.make_wsgi_app()
